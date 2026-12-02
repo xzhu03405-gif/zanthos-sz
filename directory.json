@@ -3,7 +3,7 @@
   "server": {
     "id": "shenzhen-public",
     "name": "Shenzhen public entry",
-    "endpoint": "https://dry-genres-drop-douglas.trycloudflare.com",
+    "endpoint": "https://mountain-prepared-practices-patrol.trycloudflare.com",
     "countryCode": "",
     "countryName": "",
     "region1": "",
@@ -12,5 +12,5 @@
     "selectedBy": "fallback",
     "matchedLocationDepth": 0
   },
-  "checkedAt": 1796037085455
+  "checkedAt": 1796176583365
 }
