@@ -3,7 +3,7 @@
   "server": {
     "id": "shenzhen-public",
     "name": "Shenzhen public entry",
-    "endpoint": "https://achievement-sacred-influence-these.trycloudflare.com",
+    "endpoint": "https://barcelona-change-hire-lol.trycloudflare.com",
     "countryCode": "",
     "countryName": "",
     "region1": "",
@@ -12,5 +12,5 @@
     "selectedBy": "fallback",
     "matchedLocationDepth": 0
   },
-  "checkedAt": 1796400388625
+  "checkedAt": 1796443295224
 }
