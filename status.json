@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T11:16:27.966554+00:00",
+  "updated": "2026-12-06T11:21:29.801592+00:00",
   "overall": "ok",
   "checks": [
     {
@@ -14,7 +14,7 @@
       "id": "update-channel",
       "name": "更新通道（本机）",
       "status": "ok",
-      "ms": 16,
+      "ms": 15,
       "detail": "HTTP 204",
       "costly": false
     },
@@ -22,7 +22,7 @@
       "id": "directory-json",
       "name": "目录文件（入口发现）",
       "status": "ok",
-      "ms": 1768,
+      "ms": 4631,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -30,7 +30,7 @@
       "id": "site-public",
       "name": "官方站点",
       "status": "ok",
-      "ms": 705,
+      "ms": 687,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -47,36 +47,36 @@
       "name": "隧道外网可达",
       "status": "skipped",
       "ms": 0,
-      "detail": "降频：约 20 分钟后再探测（地址变更会立刻探测）",
+      "detail": "降频：约 15 分钟后再探测（地址变更会立刻探测）",
       "costly": true
     }
   ],
   "tunnel": {
-    "totalRequests": 498,
+    "totalRequests": 505,
     "concurrent": 0,
     "errors": 1,
     "haConnections": 1,
     "responseByCode": {
-      "200": 445,
+      "200": 452,
       "502": 52
     },
     "telemetry": {
       "provider": "cloudflare-quick-tunnel",
-      "observedRequests": 498,
-      "sinceProcessStart": 498,
+      "observedRequests": 505,
+      "sinceProcessStart": 505,
       "activeConnections": 0,
       "requestErrors": 1,
       "haConnections": 1,
       "responseByCode": {
-        "200": 445,
+        "200": 452,
         "502": 52
       },
       "byteLimit": null,
       "requestLimit": null,
       "resetAt": null,
       "note": "cloudflared 只提供请求数与并发；不提供任何字节数，也不提供任何上限/配额（byteLimit/requestLimit/resetAt 均为 null，属“供应商未提供”，非采集失败）。且请求数为进程级累计计数器，cloudflared 重启即归零，不等于月度累计值。",
-      "avgRequestsPerDay": 10,
-      "observedMinutes": 66024
+      "avgRequestsPerDay": 11,
+      "observedMinutes": 66029
     }
   },
   "metricsPort": "20241"
