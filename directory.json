@@ -3,7 +3,7 @@
   "server": {
     "id": "shenzhen-public",
     "name": "Shenzhen public entry",
-    "endpoint": "https://clubs-worm-propose-gen.trycloudflare.com",
+    "endpoint": "https://full-papers-laid-sullivan.trycloudflare.com",
     "countryCode": "",
     "countryName": "",
     "region1": "",
@@ -12,5 +12,5 @@
     "selectedBy": "fallback",
     "matchedLocationDepth": 0
   },
-  "checkedAt": 1796511683449
+  "checkedAt": 1796811196481
 }
