@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-09T15:21:33.112549+00:00",
+  "updated": "2026-12-09T15:36:35.181660+00:00",
   "overall": "ok",
   "checks": [
     {
       "id": "operations-local",
       "name": "运营站服务（本机）",
       "status": "ok",
-      "ms": 16,
+      "ms": 2,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -14,7 +14,7 @@
       "id": "update-channel",
       "name": "更新通道（本机）",
       "status": "ok",
-      "ms": 1,
+      "ms": 2,
       "detail": "HTTP 204",
       "costly": false
     },
@@ -22,7 +22,7 @@
       "id": "directory-json",
       "name": "目录文件（入口发现）",
       "status": "ok",
-      "ms": 4190,
+      "ms": 779,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -30,7 +30,7 @@
       "id": "site-public",
       "name": "官方站点",
       "status": "ok",
-      "ms": 719,
+      "ms": 542,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -45,46 +45,46 @@
     {
       "id": "tunnel-public",
       "name": "隧道外网可达",
-      "status": "skipped",
-      "ms": 0,
-      "detail": "降频：约 9 分钟后再探测（地址变更会立刻探测）",
+      "status": "ok",
+      "ms": 4083,
+      "detail": "HTTP 200",
       "costly": true
     }
   ],
   "tunnel": {
-    "totalRequests": 333,
+    "totalRequests": 338,
     "concurrent": 0,
     "errors": 1,
     "haConnections": 1,
     "responseByCode": {
-      "200": 225,
-      "303": 12,
+      "200": 228,
+      "303": 13,
       "304": 1,
       "400": 1,
       "403": 88,
-      "502": 5
+      "502": 6
     },
     "telemetry": {
       "provider": "cloudflare-quick-tunnel",
-      "observedRequests": 333,
-      "sinceProcessStart": 333,
+      "observedRequests": 338,
+      "sinceProcessStart": 338,
       "activeConnections": 0,
       "requestErrors": 1,
       "haConnections": 1,
       "responseByCode": {
-        "200": 225,
-        "303": 12,
+        "200": 228,
+        "303": 13,
         "304": 1,
         "400": 1,
         "403": 88,
-        "502": 5
+        "502": 6
       },
       "byteLimit": null,
       "requestLimit": null,
       "resetAt": null,
       "note": "cloudflared 只提供请求数与并发；不提供任何字节数，也不提供任何上限/配额（byteLimit/requestLimit/resetAt 均为 null，属“供应商未提供”，非采集失败）。且请求数为进程级累计计数器，cloudflared 重启即归零，不等于月度累计值。",
       "avgRequestsPerDay": 6,
-      "observedMinutes": 70590
+      "observedMinutes": 70605
     }
   },
   "metricsPort": "20241"
