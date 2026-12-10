@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-10T11:06:37.727254+00:00",
+  "updated": "2026-12-10T11:21:31.385857+00:00",
   "overall": "ok",
   "checks": [
     {
       "id": "operations-local",
       "name": "运营站服务（本机）",
       "status": "ok",
-      "ms": 2,
+      "ms": 1,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -14,7 +14,7 @@
       "id": "update-channel",
       "name": "更新通道（本机）",
       "status": "ok",
-      "ms": 2,
+      "ms": 21,
       "detail": "HTTP 204",
       "costly": false
     },
@@ -22,7 +22,7 @@
       "id": "directory-json",
       "name": "目录文件（入口发现）",
       "status": "ok",
-      "ms": 766,
+      "ms": 811,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -30,7 +30,7 @@
       "id": "site-public",
       "name": "官方站点",
       "status": "ok",
-      "ms": 1192,
+      "ms": 1851,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -47,17 +47,17 @@
       "name": "隧道外网可达",
       "status": "skipped",
       "ms": 0,
-      "detail": "降频：约 40 分钟后再探测（地址变更会立刻探测）",
+      "detail": "降频：约 25 分钟后再探测（地址变更会立刻探测）",
       "costly": true
     }
   ],
   "tunnel": {
-    "totalRequests": 586,
+    "totalRequests": 588,
     "concurrent": 0,
     "errors": 26,
     "haConnections": 1,
     "responseByCode": {
-      "200": 428,
+      "200": 430,
       "303": 18,
       "304": 1,
       "400": 1,
@@ -66,13 +66,13 @@
     },
     "telemetry": {
       "provider": "cloudflare-quick-tunnel",
-      "observedRequests": 586,
-      "sinceProcessStart": 586,
+      "observedRequests": 588,
+      "sinceProcessStart": 588,
       "activeConnections": 0,
       "requestErrors": 26,
       "haConnections": 1,
       "responseByCode": {
-        "200": 428,
+        "200": 430,
         "303": 18,
         "304": 1,
         "400": 1,
@@ -84,7 +84,7 @@
       "resetAt": null,
       "note": "cloudflared 只提供请求数与并发；不提供任何字节数，也不提供任何上限/配额（byteLimit/requestLimit/resetAt 均为 null，属“供应商未提供”，非采集失败）。且请求数为进程级累计计数器，cloudflared 重启即归零，不等于月度累计值。",
       "avgRequestsPerDay": 11,
-      "observedMinutes": 71775
+      "observedMinutes": 71789
     }
   },
   "metricsPort": "20241"
