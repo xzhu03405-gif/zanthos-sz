@@ -1,28 +1,28 @@
 {
-  "updated": "2026-12-11T16:36:27.968910+00:00",
-  "overall": "ok",
+  "updated": "2026-12-11T16:51:55.479219+00:00",
+  "overall": "down",
   "checks": [
     {
       "id": "operations-local",
       "name": "运营站服务（本机）",
-      "status": "ok",
-      "ms": 3,
-      "detail": "HTTP 200",
+      "status": "down",
+      "ms": 12000,
+      "detail": "TimeoutError",
       "costly": false
     },
     {
       "id": "update-channel",
       "name": "更新通道（本机）",
-      "status": "ok",
-      "ms": 1,
-      "detail": "HTTP 204",
+      "status": "down",
+      "ms": 12001,
+      "detail": "TimeoutError",
       "costly": false
     },
     {
       "id": "directory-json",
       "name": "目录文件（入口发现）",
       "status": "ok",
-      "ms": 767,
+      "ms": 2196,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -30,7 +30,7 @@
       "id": "site-public",
       "name": "官方站点",
       "status": "ok",
-      "ms": 726,
+      "ms": 727,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -47,28 +47,28 @@
       "name": "隧道外网可达",
       "status": "skipped",
       "ms": 0,
-      "detail": "降频：约 25 分钟后再探测（地址变更会立刻探测）",
+      "detail": "降频：约 9 分钟后再探测（地址变更会立刻探测）",
       "costly": true
     }
   ],
   "tunnel": {
-    "totalRequests": 194,
+    "totalRequests": 196,
     "concurrent": 0,
     "errors": 1,
     "haConnections": 1,
     "responseByCode": {
-      "200": 177,
+      "200": 179,
       "303": 16
     },
     "telemetry": {
       "provider": "cloudflare-quick-tunnel",
-      "observedRequests": 194,
-      "sinceProcessStart": 194,
+      "observedRequests": 196,
+      "sinceProcessStart": 196,
       "activeConnections": 0,
       "requestErrors": 1,
       "haConnections": 1,
       "responseByCode": {
-        "200": 177,
+        "200": 179,
         "303": 16
       },
       "byteLimit": null,
@@ -76,7 +76,7 @@
       "resetAt": null,
       "note": "cloudflared 只提供请求数与并发；不提供任何字节数，也不提供任何上限/配额（byteLimit/requestLimit/resetAt 均为 null，属“供应商未提供”，非采集失败）。且请求数为进程级累计计数器，cloudflared 重启即归零，不等于月度累计值。",
       "avgRequestsPerDay": 3,
-      "observedMinutes": 73544
+      "observedMinutes": 73560
     }
   },
   "metricsPort": "20241"
