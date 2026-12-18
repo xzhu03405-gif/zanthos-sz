@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ZANTHOS — 创作者数据基座</title>
 <meta name="description" content="ZANTHOS 创作者数据基座：多平台采集、跨端同步、实时看板。">
+<meta name="theme-color" content="#050912">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZANTHOS">
+<meta property="og:title" content="ZANTHOS — 创作者数据基座">
+<meta property="og:description" content="ZANTHOS 创作者数据基座：多平台采集、跨端同步、实时看板。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ZANTHOS — 创作者数据基座">
+<meta name="twitter:description" content="ZANTHOS 创作者数据基座：多平台采集、跨端同步、实时看板。">
+
 <link rel="icon" href="assets/brand-96.webp">
 <!-- 与现有页面共用同一套设计语言，不另立体系 -->
 <link rel="preload" href="assets/design-tokens.css" as="style"><link rel="stylesheet" href="assets/design-tokens.css">
@@ -284,11 +293,16 @@ section[id]{scroll-margin-top:84px}
   .site-mobile-menu summary{padding:0 9px;font-size:12px}
   .site-mobile-menu-panel{min-width:168px}
 }
+
+.skip-link{position:fixed;left:12px;top:12px;z-index:200;padding:10px 14px;border-radius:10px;background:var(--action);color:var(--on-action);text-decoration:none;font-size:14px;font-weight:650;transform:translateY(-180%);transition:transform .18s ease}
+.skip-link:focus-visible{transform:none;outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
-<nav class="site-nav">
+<nav class="site-nav" aria-label="官网主导航">
   <a class="brand" href="index.html">
     <img src="assets/brand-96.webp" alt="">
     <span class="brand-name">ZANTHOS</span>
@@ -353,7 +367,7 @@ section[id]{scroll-margin-top:84px}
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="section" id="capability">
     <div class="wrap">
       <div class="section-head reveal">
@@ -453,7 +467,7 @@ section[id]{scroll-margin-top:84px}
           </a>
         </div>
       </div>
-      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.328：账号列表合并 24 小时历史与 operations 读取；官网移动菜单、静态 sidecar 与缓存保持。</p>
+      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.329：官网补充主题色/分享元信息与键盘 skip-link；移动菜单、静态 sidecar 与查询合并保持。</p>
     </div>
 </section>
 </main>
