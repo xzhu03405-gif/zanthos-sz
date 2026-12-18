@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T16:16:39.633034+00:00",
+  "updated": "2026-12-18T16:51:39.534300+00:00",
   "overall": "down",
   "checks": [
     {
@@ -14,7 +14,7 @@
       "id": "update-channel",
       "name": "更新通道（本机）",
       "status": "ok",
-      "ms": 1,
+      "ms": 13,
       "detail": "HTTP 204",
       "costly": false
     },
@@ -22,7 +22,7 @@
       "id": "directory-json",
       "name": "目录文件（入口发现）",
       "status": "ok",
-      "ms": 3416,
+      "ms": 757,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -30,7 +30,7 @@
       "id": "site-public",
       "name": "官方站点",
       "status": "ok",
-      "ms": 1133,
+      "ms": 1510,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -47,7 +47,7 @@
       "name": "隧道外网可达",
       "status": "skipped",
       "ms": 0,
-      "detail": "降频：约 55 分钟后再探测（地址变更会立刻探测）",
+      "detail": "降频：约 20 分钟后再探测（地址变更会立刻探测）",
       "costly": true
     }
   ],
