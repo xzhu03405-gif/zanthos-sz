@@ -247,6 +247,26 @@ html[data-devtools='open'] body::after {
   .card:hover{transform:none}
 }
 </style>
+<style id="site-tactical-polish">
+/* 2026-12-18 Round 2: official site typography / CTA / accessibility polish */
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:84px}
+.hero h1,h2,.section-head h2,.download-panel h2{text-wrap:balance}
+.hero .lede,.section-head .lede,.download-panel .lede{text-wrap:pretty}
+:where(a,button,.brand,.btn,.dl-item):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+.hero-actions .btn{min-height:48px;padding-left:24px;padding-right:24px}
+.dl-item{min-height:64px;padding:14px 16px;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.dl-item:hover{transform:translateY(-1px)}
+.dl-item:active{transform:translateY(0)}
+.server-release-note{margin:16px 0 0;max-width:100ch;color:var(--text-mute);font-size:12.5px;line-height:1.6}
+@media(max-width:640px){
+  .hero{padding-top:clamp(56px,14vw,80px)}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%;min-width:0}
+  .dl-item{min-height:58px;padding:12px 14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dl-item,.dl-item:hover,.dl-item:active{transition:none;transform:none}}
+</style>
 </head>
 <body>
 
@@ -407,8 +427,8 @@ html[data-devtools='open'] body::after {
           </a>
         </div>
       </div>
+      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.322：设置弹窗改为双栏分区导航；官网排版、CTA 与无障碍优化；采集配置与运营站搜索快捷键保持。</p>
     </div>
-          <p class="lede" id="serverReleaseNote">服务端 2.1.320：新增采集并发/预热/浏览器经济性配置；运营站加入搜索、快捷键与设置搜索。</p>
 </section>
 </main>
 
