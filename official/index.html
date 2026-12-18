@@ -268,6 +268,8 @@ section[id]{scroll-margin-top:84px}
 .dl-item:hover{transform:translateY(-1px)}
 .dl-item:active{transform:translateY(0)}
 .server-release-note{margin:16px 0 0;max-width:100ch;color:var(--text-mute);font-size:12.5px;line-height:1.6}
+.server-release-note code{overflow-wrap:anywhere;word-break:break-word}
+#downloadNote{overflow-wrap:anywhere}
 @media(max-width:640px){
   .hero{padding-top:clamp(56px,14vw,80px)}
   .hero-actions{flex-direction:column;align-items:stretch}
@@ -468,7 +470,7 @@ section[id]{scroll-margin-top:84px}
         </div>
       </div>
       <p class="server-release-note" id="downloadNote">安装包 178,624,908 B · SHA256 <code>7e922e0f11db1cb833970985d6850edd6ddfebd0fbaadce5452cf09c72a6a957</code> · 支持 Range 断点续传。Funnel 公网传输可能较慢，建议使用支持续传的下载器；另可下载 <a href="https://bangua-host.tailca00ab.ts.net/download/ZANTHOS-Setup-2.1.371.exe.parts.json" download>分段清单</a>。首次启动客户端如提示连接服务器，请选择 SZ/VN 公网入口，不要使用本机 127.0.0.1（仅同机服务端可用）。</p>
-      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.355：service worker 导航 303 跟随跳转，修复桌面客户端 reload 离线兜底；保留 2.1.354 下载改进、2.1.353 bootstrap 身份缓存、2.1.352 派采/13 账号；桌面客户端 2.1.371。</p>
+      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.356：修复 390/320 手机下载说明长 SHA/URL 横向溢出（464→390/320）；保留 2.1.355 SW 导航跳转、2.1.354 下载改进、2.1.353 bootstrap 身份缓存、2.1.352 派采/13 账号。</p>
     </div>
 </section>
 </main>
