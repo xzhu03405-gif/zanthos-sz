@@ -266,6 +266,24 @@ section[id]{scroll-margin-top:84px}
   .dl-item{min-height:58px;padding:12px 14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dl-item,.dl-item:hover,.dl-item:active{transition:none;transform:none}}
+
+.site-mobile-menu{display:none;position:relative;margin-left:auto}
+.site-mobile-menu summary{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text-dim);font:inherit;font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+.site-mobile-menu summary::-webkit-details-marker{display:none}
+.site-mobile-menu summary::after{content:"▾";font-size:11px;line-height:1;opacity:.9}
+.site-mobile-menu summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.site-mobile-menu[open] summary{border-color:var(--accent);color:var(--text);background:var(--card-2)}
+.site-mobile-menu-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:70;display:grid;gap:3px;min-width:190px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg-elev);box-shadow:0 18px 50px #0008}
+.site-mobile-menu-panel a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14px}
+.site-mobile-menu-panel a:hover,.site-mobile-menu-panel a:focus-visible{background:var(--card-2);color:var(--text)}
+@media(max-width:720px){.site-mobile-menu{display:block}}
+@media(max-width:380px){
+  .site-nav{gap:8px;padding-left:12px;padding-right:12px}
+  .brand-name{font-size:15px;letter-spacing:.1em}
+  .nav-links a.cta{padding:8px 12px;font-size:13px}
+  .site-mobile-menu summary{padding:0 9px;font-size:12px}
+  .site-mobile-menu-panel{min-width:168px}
+}
 </style>
 </head>
 <body>
@@ -275,6 +293,14 @@ section[id]{scroll-margin-top:84px}
     <img src="assets/brand-96.webp" alt="">
     <span class="brand-name">ZANTHOS</span>
   </a>
+  <details class="site-mobile-menu">
+    <summary>菜单</summary>
+    <div class="site-mobile-menu-panel">
+      <a href="#capability">能力</a>
+      <a href="#platforms">平台</a>
+      <a href="#download">下载</a>
+    </div>
+  </details>
   <div class="nav-links">
     <a href="#capability">能力</a>
     <a href="#platforms">平台</a>
@@ -427,7 +453,7 @@ section[id]{scroll-margin-top:84px}
           </a>
         </div>
       </div>
-      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.324：内容 hash 的 JS/CSS 长期缓存，无 hash 资源保持即时校验；静态 sidecar 与设置双栏保持。</p>
+      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.326：官网移动端菜单点击后收起；静态 sidecar、缓存策略与设置双栏保持。</p>
     </div>
 </section>
 </main>
@@ -461,6 +487,17 @@ section[id]{scroll-margin-top:84px}
   } else {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
+})();
+</script>
+<script>
+(() => {
+  const menus = [...document.querySelectorAll('.site-mobile-menu')];
+  if (!menus.length) return;
+  const close = () => menus.forEach(menu => { menu.open = false; });
+  document.querySelectorAll('.site-mobile-menu-panel a').forEach(link => link.addEventListener('click', close));
+  document.addEventListener('click', event => {
+    menus.forEach(menu => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+  });
 })();
 </script>
 </body>
