@@ -269,6 +269,10 @@ section[id]{scroll-margin-top:84px}
 .dl-item:active{transform:translateY(0)}
 .server-release-note{margin:16px 0 0;max-width:100ch;color:var(--text-mute);font-size:12.5px;line-height:1.6}
 .server-release-note code{overflow-wrap:anywhere;word-break:break-word}
+.sha-copy{font:inherit;font-size:12px;line-height:1.2;padding:0 10px;min-height:44px;margin-left:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer}
+.sha-copy:hover{border-color:var(--accent)}
+.sha-copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sha-copy-status{font-size:12px;color:var(--text-mute);margin-left:6px}
 #downloadNote{overflow-wrap:anywhere}
 @media(max-width:640px){
   .hero{padding-top:clamp(56px,14vw,80px)}
@@ -469,8 +473,8 @@ section[id]{scroll-margin-top:84px}
           </a>
         </div>
       </div>
-      <p class="server-release-note" id="downloadNote">安装包 178,624,908 B · SHA256 <code>7e922e0f11db1cb833970985d6850edd6ddfebd0fbaadce5452cf09c72a6a957</code> · 支持 Range 断点续传。Funnel 公网传输可能较慢，建议使用支持续传的下载器；另可下载 <a href="https://bangua-host.tailca00ab.ts.net/download/ZANTHOS-Setup-2.1.371.exe.parts.json" download>分段清单</a>。首次启动客户端如提示连接服务器，请选择 SZ/VN 公网入口，不要使用本机 127.0.0.1（仅同机服务端可用）。</p>
-      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.356：修复 390/320 手机下载说明长 SHA/URL 横向溢出（464→390/320）；保留 2.1.355 SW 导航跳转、2.1.354 下载改进、2.1.353 bootstrap 身份缓存、2.1.352 派采/13 账号。</p>
+      <p class="server-release-note" id="downloadNote">安装包 178,624,908 B · SHA256 <code>7e922e0f11db1cb833970985d6850edd6ddfebd0fbaadce5452cf09c72a6a957</code><button type="button" class="sha-copy" id="copySetupSha" data-sha="7e922e0f11db1cb833970985d6850edd6ddfebd0fbaadce5452cf09c72a6a957" aria-label="复制安装包 SHA256 校验值">复制校验值</button><span class="sha-copy-status" id="copySetupShaStatus" role="status" aria-live="polite"></span> · 支持 Range 断点续传。Funnel 公网传输可能较慢，建议使用支持续传的下载器；另可下载 <a href="https://bangua-host.tailca00ab.ts.net/download/ZANTHOS-Setup-2.1.371.exe.parts.json" download>分段清单</a>。首次启动客户端如提示连接服务器，请选择 SZ/VN 公网入口，不要使用本机 127.0.0.1（仅同机服务端可用）。</p>
+      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.357：下载说明增加 SHA256 复制按钮；保留 2.1.356 手机溢出修复、2.1.355 SW 导航跳转、2.1.354 下载改进、2.1.353 bootstrap 身份缓存、2.1.352 派采/13 账号。</p>
     </div>
 </section>
 </main>
@@ -514,6 +518,36 @@ section[id]{scroll-margin-top:84px}
   document.querySelectorAll('.site-mobile-menu-panel a').forEach(link => link.addEventListener('click', close));
   document.addEventListener('click', event => {
     menus.forEach(menu => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+  });
+})();
+</script>
+<script>
+(() => {
+  const btn = document.getElementById('copySetupSha');
+  const status = document.getElementById('copySetupShaStatus');
+  if (!btn) return;
+  const sha = btn.getAttribute('data-sha') || '';
+  const original = btn.textContent;
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = sha; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  };
+  const finish = (ok) => {
+    btn.textContent = ok ? '已复制' : '复制失败';
+    if (status) status.textContent = ok ? '校验值已复制' : '复制失败，请手动选择校验值';
+    setTimeout(() => { btn.textContent = original; if (status) status.textContent = ''; }, 1800);
+  };
+  btn.addEventListener('click', async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(sha);
+      else if (!fallback()) throw new Error('copy failed');
+      finish(true);
+    } catch (e) { finish(fallback()); }
   });
 })();
 </script>
