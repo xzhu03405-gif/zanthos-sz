@@ -1,28 +1,28 @@
 {
-  "updated": "2026-12-19T14:56:22.217756+00:00",
-  "overall": "ok",
+  "updated": "2026-12-19T15:01:26.167067+00:00",
+  "overall": "down",
   "checks": [
     {
       "id": "operations-local",
       "name": "运营站服务（本机）",
-      "status": "ok",
-      "ms": 5,
-      "detail": "HTTP 200",
+      "status": "down",
+      "ms": 2037,
+      "detail": "URLError",
       "costly": false
     },
     {
       "id": "update-channel",
       "name": "更新通道（本机）",
-      "status": "ok",
-      "ms": 0,
-      "detail": "HTTP 204",
+      "status": "down",
+      "ms": 2040,
+      "detail": "URLError",
       "costly": false
     },
     {
       "id": "directory-json",
       "name": "目录文件（入口发现）",
       "status": "ok",
-      "ms": 1356,
+      "ms": 980,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -30,16 +30,16 @@
       "id": "site-public",
       "name": "官方站点",
       "status": "ok",
-      "ms": 512,
+      "ms": 725,
       "detail": "HTTP 200",
       "costly": false
     },
     {
       "id": "stable-entry",
       "name": "稳定入口（Funnel）",
-      "status": "skipped",
-      "ms": 0,
-      "detail": "降频：约 0 分钟后再探测（地址变更会立刻探测）",
+      "status": "degraded",
+      "ms": 19,
+      "detail": "HTTP 502",
       "costly": true
     }
   ],
