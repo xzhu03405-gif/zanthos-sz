@@ -1,9 +1,9 @@
 {
   "version": 1,
   "server": {
-    "id": "shenzhen-public",
-    "name": "Shenzhen public entry",
-    "endpoint": "https://memphis-palmer-illustrated-lancaster.trycloudflare.com",
+    "id": "shenzhen-global-fallback",
+    "name": "Shenzhen global fallback",
+    "endpoint": "https://bangua-host.tailca00ab.ts.net",
     "countryCode": "",
     "countryName": "",
     "region1": "",
@@ -12,5 +12,5 @@
     "selectedBy": "fallback",
     "matchedLocationDepth": 0
   },
-  "checkedAt": 1797325887346
+  "checkedAt": 1797685384135
 }
