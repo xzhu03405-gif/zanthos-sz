@@ -169,7 +169,7 @@ footer{
   <div class="entry">
     <h2>进入运营站</h2>
     <p>点击后自动连接当前可用的服务地址</p>
-    <a id="enter" class="btn" href="../ops/">进入运营站</a>
+    <a id="enter" class="btn" href="../workstation">进入运营站</a>
     <div class="entry-meta">
       <span id="status-dot" class="dot"></span><span id="status-text">正在获取当前服务地址…</span>
     </div>
@@ -239,7 +239,7 @@ footer{
   var txt = document.getElementById('status-text');
 
   function ok(ep){
-    var target = String(ep || '').replace(/\/+$/, '') + '/ops/';
+    var target = String(ep || '').replace(/\/+$/, '') + '/workstation';
     enter.href = target;
     dot.className = 'dot ok';
     txt.textContent = '当前服务地址：' + target.replace(/^https?:\/\//,'');
