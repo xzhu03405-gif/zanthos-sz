@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
+  <link rel="preconnect" href="https://bangua-host.tailca00ab.ts.net">
+  <link rel="dns-prefetch" href="https://bangua-host.tailca00ab.ts.net">
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex" />
   <title>ZANTHOS · 进入服务器端</title>
@@ -185,7 +187,7 @@
 
     // 读取当前隧道地址（由深圳端自动化在域名变化时自动更新）
     try {
-      fetch(URLJSON + '?t=' + Date.now())
+      fetch(URLJSON)
         .then(function (r) { return r.json(); })
         .then(function (d) { if (d && d.url) base = String(d.url).replace(/\/+$/, ''); readyUp(); })
         .catch(readyUp);
