@@ -480,7 +480,7 @@ section[id]{scroll-margin-top:84px}
   <summary>Tailnet 内网直连（更快，仅同一 tailnet）</summary>
   <p>同一 Tailnet 内的机器可直连 SZ 包服务（支持 Range/续传）：<a href="http://bangua-host.tailca00ab.ts.net:27902/ZANTHOS-Setup-2.1.372.exe">ZANTHOS-Setup-2.1.372.exe</a>。公网/外部机器仍请使用上方 Funnel 链接；SHA256 同上。</p>
 </details>
-      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.412：派采持续失败指数退避（public-access/login-wall/target/unreachable，5/15/30/60/120/360 分钟）；无基线账号连续失败告警与累计/本次告警起点，skip/disabled 自动清除 active 告警；TikTok/Facebook 浏览器渲染适配（TikTok statsV2 + DOM 回退 + verified，Facebook og/meta + 页面文本）；总览将 skip 账号标为已暂停派采并显示原因；客户端 2.1.372。</p>
+      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.414：bootstrap 读取窗口 30 天→7 天并加 75s 缓存（覆盖客户端 60s 轮询）、chart-history 75s 缓存；内存 GC 10s/384MB；TikTok/Facebook 渲染复用后台 Chromium；保留 2.1.412 告警/退避/渲染适配；客户端 2.1.372。</p>
     </div>
 </section>
 </main>
