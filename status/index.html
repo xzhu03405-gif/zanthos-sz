@@ -114,7 +114,7 @@ a{color:var(--z-brand)}
   <h2>检查项</h2>
   <div class="checks" id="checks"></div>
 
-  <h2>隧道遥测</h2>
+  <h2>入口遥测</h2>
   <div class="quota" id="quota">
     <p class="qnote">正在读取…</p>
   </div>
@@ -158,7 +158,7 @@ a{color:var(--z-brand)}
     var q = (d.tunnel || {}).telemetry;
     var qbox = document.getElementById('quota');
     if (!q){
-      qbox.innerHTML = '<p class="qnote">未取得隧道遥测指标。</p>';
+      qbox.innerHTML = '<p class="qnote">当前使用稳定 Funnel 入口；Quick Tunnel 遥测未启用。</p>';
       return;
     }
     // 只展示真实观测值：供应商未公开任何配额，此前基于假设分母的“已用百分比”
