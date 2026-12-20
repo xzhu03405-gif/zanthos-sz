@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-20T13:11:24.185749+00:00",
+  "updated": "2026-12-20T13:16:22.467269+00:00",
   "overall": "ok",
   "checks": [
     {
       "id": "operations-local",
       "name": "运营站服务（本机）",
       "status": "ok",
-      "ms": 6,
+      "ms": 4,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -22,7 +22,7 @@
       "id": "directory-json",
       "name": "目录文件（入口发现）",
       "status": "ok",
-      "ms": 972,
+      "ms": 803,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -37,9 +37,9 @@
     {
       "id": "stable-entry",
       "name": "稳定入口（Funnel）",
-      "status": "ok",
-      "ms": 1539,
-      "detail": "HTTP 200",
+      "status": "skipped",
+      "ms": 0,
+      "detail": "降频：约 0 分钟后再探测（地址变更会立刻探测）",
       "costly": true
     }
   ],
