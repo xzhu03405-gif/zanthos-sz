@@ -480,7 +480,7 @@ section[id]{scroll-margin-top:84px}
   <summary>Tailnet 内网直连（更快，仅同一 tailnet）</summary>
   <p>同一 Tailnet 内的机器可直连 SZ 包服务（支持 Range/续传）：<a href="http://bangua-host.tailca00ab.ts.net:27902/ZANTHOS-Setup-2.1.373.exe">ZANTHOS-Setup-2.1.373.exe</a>。公网/外部机器仍请使用上方 Funnel 链接；SHA256 同上。</p>
 </details>
-      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.440：bootstrap 读取窗口 30 天→7 天并加 75s 缓存、chart-history 75s 缓存；内存 GC 10s/384MB；TikTok/Facebook 渲染复用后台 Chromium；2.1.424/2.1.425 增加 IP 群组独立出口、A 组 fallback profile 守卫与 worker 并发；2.1.426 修复代理鉴权参数；2.1.427 增加数据陈旧/降级巡检；2.1.428 快手 followers 缺失判失败；2.1.429 manual 禁止跨节点 fallback；2.1.430 采集账号平台迁移/防静默匿名；2.1.431 失败告警跨重启保留连续计数；2.1.432–2.1.435 Kuaishou 公开 HTML ownerCount 兜底、无 Cookie 首探与页面读取恢复；2.1.436 通知 eventId/eventTime 与最新状态索引；2.1.437 TikTok 同 lease 快速重试 1 次与 20s goto；2.1.438 TikTok mismatch 只读重试 1 次与脱敏诊断；2.1.439 Kuaishou 浏览器 HTML ownerCount 优先、rounded 降级为失败告警；2.1.440 采集资源冷却/占用/预算时全平台改为让路（不落失败快照、不计连续失败、不误报告警）；客户端 2.1.373（会话密文双写+自动恢复）。</p>
+      <p class="server-release-note" id="serverReleaseNote">服务端 2.1.441：bootstrap 读取窗口 30 天→7 天并加 75s 缓存、chart-history 75s 缓存；内存 GC 10s/384MB；TikTok/Facebook 渲染复用后台 Chromium；2.1.424/2.1.425 增加 IP 群组独立出口、A 组 fallback profile 守卫与 worker 并发；2.1.426 修复代理鉴权参数；2.1.427 增加数据陈旧/降级巡检；2.1.428 快手 followers 缺失判失败；2.1.429 manual 禁止跨节点 fallback；2.1.430 采集账号平台迁移/防静默匿名；2.1.431 失败告警跨重启保留连续计数；2.1.432–2.1.435 Kuaishou 公开 HTML ownerCount 兜底、无 Cookie 首探与页面读取恢复；2.1.436 通知 eventId/eventTime 与最新状态索引；2.1.437 TikTok 同 lease 快速重试 1 次与 20s goto；2.1.438 TikTok mismatch 只读重试 1 次与脱敏诊断；2.1.439 Kuaishou 浏览器 HTML ownerCount 优先、rounded 降级为失败告警；2.1.440 采集资源冷却/占用/预算时全平台改为让路（不落失败快照、不计连续失败、不误报告警）；2.1.441 failed-masked 陈旧告警 3 周期防抖（单次瞬时 fetch failed 恢复前不再误报）；客户端 2.1.373（会话密文双写+自动恢复）。</p>
     </div>
 </section>
 </main>
