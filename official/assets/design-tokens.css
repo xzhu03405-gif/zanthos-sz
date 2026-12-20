@@ -1,4 +1,4 @@
-@import url('/ambient-background.css');
+@import url('./ambient-background.css');
 /* Shared semantic tokens: desktop, phone web and embedded WebView. */
 :root {
   color-scheme: dark;
