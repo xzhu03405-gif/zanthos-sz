@@ -1,0 +1,20 @@
+/* 2026-10-19 深圳端：客户端内去掉"第二层品牌行"，避免与系统标题栏形成两个边框 */
+html.native-client .topbar {
+  border-top: 0 !important;
+  box-shadow: none !important;
+  padding-top: 4px;
+}
+html.native-client .topbar .brand-header {
+  display: none !important;
+}
+html.native-client .topbar-main {
+  justify-content: flex-end;
+  min-height: 46px;
+}
+html.native-client .topbar .topbar-actions {
+  margin-left: auto;
+}
+/* 系统标题栏已显示应用名，页面内不再重复 */
+html.native-client #app > .topbar::before {
+  content: "";
+}

@@ -1,0 +1,42 @@
+.trend-preview{display:block;position:relative;width:100%;padding:8px 0 24px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--accent,#69b6ff);font:inherit;text-align:left;cursor:zoom-in}
+.trend-preview:hover{background:var(--bg);border-color:var(--border)}
+.trend-preview:focus-visible{outline:2px solid var(--accent,#69b6ff);outline-offset:3px}
+.trend-plot.creator-plot{display:block;width:100%;height:auto;overflow:visible}
+.trend-preview .trend-plot.creator-plot{height:clamp(180px,24vw,260px)}
+.trend-tick{fill:var(--text-dim,#a8b4c7)}
+.trend-axis-title{fill:var(--text,#edf2fa)}
+.trend-axis-line{fill:none;stroke:var(--text-dim,#a8b4c7);stroke-width:1}
+.trend-expand{position:absolute;bottom:3px;right:8px;font-size:12px;color:var(--text-dim,#a8b4c7)}
+.trend-single{margin:4px 12px;color:var(--text-dim);font-size:12px;text-align:center}
+.trend-dialog{width:min(1120px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--border);border-radius:18px;background:var(--card,#111d30);color:var(--text,#edf2fa);box-shadow:0 24px 100px #0008;overflow:hidden}
+.trend-dialog[open]{display:flex;flex-direction:column}
+.trend-dialog::backdrop{background:#030916ba;backdrop-filter:blur(5px)}
+.trend-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none;padding:18px 22px;border-bottom:1px solid var(--border)}
+.trend-dialog-head h2{margin:4px 0;font-size:22px}.trend-dialog-head p{margin:0}
+.trend-dialog-head button{min-height:44px;flex:none}
+.trend-dialog-body{padding:18px 20px;overflow:auto;min-height:0}
+.trend-dialog .trend-plot{color:var(--accent,#69b6ff)}
+.trend-dialog circle:focus{outline:none;stroke:var(--text);stroke-width:3}
+.trend-dialog table{width:100%}
+@media(max-width:540px){.trend-dialog-head{padding:12px}.trend-dialog-body{padding:12px 10px}.trend-dialog-head h2{font-size:18px}.trend-dialog .hint{font-size:12px}}
+
+/* 作品图块：AI 运营 → 账号数据图表下，每条作品一块。 */
+.video-tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
+.creator-videos .chips{margin:8px 0}
+.video-tile{display:flex;flex-direction:column;gap:6px;padding:12px;border-top:2px solid var(--plat-color,var(--accent))}
+.video-tile-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.video-tile-head b{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.video-tile-head .hint{flex:none}
+.video-tile .creator-big{font-size:26px}
+.video-tile-deltas{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.video-delta{display:inline-flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums;font-weight:600}
+.video-delta i{font-style:normal;font-weight:400;font-size:12px;color:var(--text-dim)}
+.video-delta.up{color:var(--up,#ff4d4f)}
+.video-delta.down{color:var(--down,#17c964)}
+.video-delta.flat{color:var(--text-dim)}
+.video-tile-plot{padding:4px 0 6px;cursor:crosshair}
+.video-tile-plot .trend-plot.creator-plot{height:clamp(112px,14vw,150px)}
+.trend-hit{pointer-events:all}
+.trend-cursor{pointer-events:none;stroke:var(--card,#111d30);stroke-width:1.5}
+.trend-readout{position:absolute;top:4px;right:6px;padding:2px 8px;border:1px solid var(--border);border-radius:8px;background:var(--card,#111d30);color:var(--text,#edf2fa);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+@media(max-width:540px){.video-tile-grid{grid-template-columns:1fr}}

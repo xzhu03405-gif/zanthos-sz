@@ -1,0 +1,56 @@
+@import url('/ambient-background.css');
+/* Shared semantic tokens: desktop, phone web and embedded WebView. */
+:root {
+  color-scheme: dark;
+  --bg:#0b1120; --bg-elev:#101a2b; --card:#141f32; --card-2:#1b2940;
+  --line:#30415d; --text:#edf2fa; --text-dim:#b5c2d5; --text-mute:#9aabc3;
+  --accent:#8ab8ff; --action:#2864cf; --on-action:#fff;
+  --up:#ff8f9a; --down:#74dba2; --warn:#f6c46c; --ok:#74dba2;
+  --border:var(--line); --muted:var(--text-dim); --radius:16px;
+  --shadow:0 6px 22px #03091424;
+  --font-ui:Inter,'Segoe UI','Microsoft YaHei UI','PingFang SC',system-ui,sans-serif;
+}
+/* APK controls share the page background; no separate native title strip. */
+.android-shell-action{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-sizing:border-box;min-width:56px;min-height:48px;padding:5px 8px;border:1px solid #6593da;border-radius:10px;background:#1b2940;color:#fff;text-decoration:none;font:600 11px/1.2 var(--font-ui);box-shadow:0 2px 8px #0003;touch-action:manipulation}
+.android-shell-action svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.android-shell-action[data-action=home]{background:#2864cf;border-color:#8ab8ff}
+.android-shell-action[data-action=exit]{background:#3b202c;border-color:#f28b9a;color:#ffdce2}
+.android-shell-action:hover,.android-shell-action:focus-visible{filter:brightness(1.2);outline:2px solid #8ab8ff;outline-offset:2px}
+.android-shell-action:active{filter:brightness(1.35);transform:translateY(1px)}
+.android-shell-actions{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.android-app .client-header{flex-wrap:wrap;gap:12px}
+.android-app .client-header .android-shell-actions{flex-basis:100%}
+.android-app .client-header #backWorkspace{display:none}
+[data-theme='light'] {
+  color-scheme:light;
+  --bg:#e7ecf4; --bg-elev:#fbfcfe; --card:#fbfcfe; --card-2:#edf2f8;
+  --line:#d1dce9; --text:#19263c; --text-dim:#4c5e77; --text-mute:#5b6d84;
+  --accent:#245ec5; --up:#b52c42; --down:#087046; --warn:#865b08; --ok:#087046;
+  --shadow:0 6px 22px #314e7810;
+}
+@media (prefers-color-scheme:light) {
+  :root:not([data-theme]) {
+    color-scheme:light;
+    --bg:#e7ecf4; --bg-elev:#fbfcfe; --card:#fbfcfe; --card-2:#edf2f8;
+    --line:#d1dce9; --text:#19263c; --text-dim:#4c5e77; --text-mute:#5b6d84;
+    --accent:#245ec5; --up:#b52c42; --down:#087046; --warn:#865b08; --ok:#087046;
+  }
+}
+
+.theme-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.theme-choice{display:flex;flex-direction:column;gap:7px;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:12px;min-width:0;scale:1!important}
+.theme-choice[aria-pressed=true],.language-choices button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 24%,transparent)}
+.theme-choice strong{font-size:15px}.theme-choice small{color:var(--text-dim);font-size:12px}
+.theme-preview{display:flex;flex-direction:column;gap:8px;width:100%;height:64px;padding:12px;border-radius:8px;background:radial-gradient(at 80% 15%,#2864cf88,transparent 65%),#0b1120}
+.theme-preview.light{background:radial-gradient(at 80% 15%,#bdd4ff,transparent 65%),#eef3fb}
+.theme-preview i{width:68%;height:9px;border-radius:6px;background:#7e9abe55}.theme-preview i+i{width:43%}
+.language-choices{display:flex;flex-wrap:wrap;gap:8px}.language-choices button{flex:1 1 104px;min-height:44px;min-width:0;padding:10px 12px;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:10px;scale:1!important;white-space:normal}
+[lang=en] .brand-copy h1{font-size:clamp(14px,3.6vw,20px)}
+[lang=en] .tabbar .tab{font-size:12px}
+
+.collection-registration-notice{
+  margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-inline-start:3px solid var(--warn);
+  border-radius:var(--radius);background:var(--card);color:var(--text);overflow-wrap:anywhere
+}
+.collection-registration-notice strong{color:var(--warn)}
+.collection-registration-notice p{margin:5px 0 0;color:var(--text-dim);line-height:1.55}

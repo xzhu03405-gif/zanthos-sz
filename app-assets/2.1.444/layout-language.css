@@ -1,0 +1,242 @@
+/*
+ * ZANTHOS layout language
+ * Settings optimize for scanning: name on the left, control on the right.
+ * Sequential forms optimize for completion: label above a full-width field.
+ */
+:root{
+  --z-layout-group-gap:32px;
+  --z-layout-row-gap:12px;
+  --z-layout-column-gap:24px;
+  --z-layout-control-width:minmax(190px,300px);
+}
+
+/* Settings: one quiet canvas, not a stack of cards. */
+.settings-dialog .modal-body{
+  padding-inline:clamp(18px,3vw,32px);
+}
+.settings-dialog .section{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--z-layout-control-width);
+  column-gap:var(--z-layout-column-gap);
+  row-gap:var(--z-layout-row-gap);
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.settings-dialog .section + .section{
+  margin-top:var(--z-layout-group-gap);
+}
+.settings-dialog .section > *{
+  grid-column:1 / -1;
+  min-width:0;
+}
+.settings-dialog .section > h3{
+  margin:0 0 2px;
+  color:var(--text-strong,var(--text));
+  font-size:15px;
+  font-weight:750;
+  line-height:1.45;
+  letter-spacing:.01em;
+}
+.settings-dialog .section > .desc,
+.settings-dialog .section > p.desc{
+  margin:0;
+  max-width:72ch;
+}
+
+/* Existing settings markup and future .settings-row use the same two columns. */
+.settings-dialog .section > label:not(.row-between),
+.settings-dialog .settings-row > .settings-row-copy{
+  grid-column:1;
+  align-self:center;
+  margin:0;
+  font-weight:650;
+  line-height:1.5;
+}
+.settings-dialog .section > input:not([type="checkbox"]):not([type="radio"]),
+.settings-dialog .section > select,
+.settings-dialog .section > textarea,
+.settings-dialog .settings-row > .settings-row-control{
+  grid-column:2;
+  align-self:center;
+  width:100%;
+  min-width:0;
+  margin:0;
+}
+.settings-dialog .settings-row{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--z-layout-control-width);
+  align-items:center;
+  gap:var(--z-layout-column-gap);
+  min-width:0;
+}
+.settings-dialog .row-between{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:var(--z-layout-column-gap);
+  margin:0;
+  padding:8px 0;
+  border:0;
+  background:transparent;
+}
+.settings-dialog .row-between > span{
+  min-width:0;
+  line-height:1.5;
+}
+.settings-dialog .row-between > input{
+  justify-self:end;
+  margin:0;
+}
+.settings-dialog .section > .btn,
+.settings-dialog .section > a.btn,
+.settings-dialog .section > form:not(.settings-danger-zone){
+  grid-column:2;
+  width:100%;
+  margin:0;
+}
+.settings-dialog .section > form:not(.settings-danger-zone) > .btn{
+  width:100%;
+}
+.settings-dialog .settings-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:2px;
+}
+.settings-dialog .technical-details{
+  margin-top:2px;
+}
+.settings-dialog .technical-details > summary{
+  min-height:38px;
+  display:flex;
+  align-items:center;
+}
+.settings-dialog .section hr{
+  height:0;
+  margin:20px 0 0;
+  border:0;
+}
+
+/* Destructive or invalidating actions are isolated from routine changes. */
+.settings-dialog .settings-danger-zone,
+.settings-danger-zone{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(190px,300px);
+  align-items:center;
+  gap:var(--z-layout-column-gap);
+  margin-top:16px;
+  padding:12px 14px;
+  border:0;
+  border-radius:12px;
+  background:rgba(239,68,68,.07);
+  background:color-mix(in srgb,var(--danger,#ef4444) 7%,transparent);
+}
+.settings-danger-zone strong,
+.settings-danger-zone span{
+  display:block;
+}
+.settings-danger-zone span{
+  margin-top:3px;
+  color:var(--text-mute);
+  font-size:12px;
+  line-height:1.5;
+}
+.settings-danger-zone .btn{
+  width:100%;
+  margin:0;
+}
+
+/* Sequential forms: labels stay above generous full-width fields. */
+.account-shell form{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+}
+.account-shell .field{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+  min-width:0;
+  margin-top:18px;
+}
+.account-shell .field > span,
+.account-shell .field > label{
+  margin:0;
+  font-weight:700;
+  line-height:1.45;
+}
+.account-shell .field input,
+.account-shell .field select,
+.account-shell .field textarea{
+  width:100%;
+  min-width:0;
+  margin:0;
+}
+.account-shell .status{
+  min-height:24px;
+  margin-top:10px;
+  line-height:1.55;
+}
+.account-shell .actions{
+  margin-top:24px;
+}
+
+@media (max-width:720px){
+  :root{
+    --z-layout-column-gap:16px;
+    --z-layout-control-width:minmax(150px,40%);
+  }
+  .settings-dialog .modal-body{
+    padding-inline:18px;
+  }
+}
+
+@media (max-width:560px){
+  .settings-dialog .section,
+  .settings-dialog .settings-row{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .settings-dialog .section > label:not(.row-between),
+  .settings-dialog .section > input:not([type="checkbox"]):not([type="radio"]),
+  .settings-dialog .section > select,
+  .settings-dialog .section > textarea,
+  .settings-dialog .section > .btn,
+  .settings-dialog .section > a.btn,
+  .settings-dialog .section > form:not(.settings-danger-zone),
+  .settings-dialog .settings-row > .settings-row-copy,
+  .settings-dialog .settings-row > .settings-row-control{
+    grid-column:1;
+  }
+  .settings-dialog .section > input:not([type="checkbox"]):not([type="radio"]),
+  .settings-dialog .section > select,
+  .settings-dialog .section > textarea,
+  .settings-dialog .settings-row > .settings-row-control{
+    margin-top:-4px;
+  }
+  .settings-dialog .row-between{
+    grid-template-columns:minmax(0,1fr) auto;
+  }
+  .settings-dialog .settings-danger-zone,
+  .settings-danger-zone{
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+  }
+  .settings-dialog .settings-actions{
+    justify-content:stretch;
+  }
+  .settings-dialog .settings-actions .btn{
+    flex:1 1 140px;
+  }
+}
+
+.topbar-actions .icon-btn[aria-disabled="true"]{
+  cursor:default;
+  opacity:.55;
+}

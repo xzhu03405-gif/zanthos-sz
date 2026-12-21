@@ -1,0 +1,332 @@
+/* 产品内扫码浮层：保持二维码、说明、状态严格单列，避免复用通用二维码横排样式。 */
+#localQrOverlay {
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 70;
+  /* 2026-11-19 20:22 用户："卡片不透出背后的光斑流动"。
+     根因在这层遮罩，不在卡片：原来 rgba(...,0.76) + blur(12px) 把底层 ambient 压成一片黑，
+     卡片再透明也只能透出黑。这里放亮遮罩、减小模糊，让光斑真的能透上来。 */
+  background: rgba(2, 5, 12, 0.42);
+  backdrop-filter: blur(6px) saturate(1.12);
+  -webkit-backdrop-filter: blur(6px) saturate(1.12);
+}
+
+#localQrOverlay .local-qr-card {
+  box-sizing: border-box;
+  /* 2026-11-19 20:20 用户："其他平台扫码页面没有同步更新" —— 小红书走 #localQrOverlay
+     这条卡片（类名是 .local-qr-card，不是 .modal-card），此前只改了 .modal-card，
+     所以这条一直是老的 480 宽 + 不透明底。这里补齐到与 v2 同一套尺寸与质感。 */
+  width: min(400px, calc(100vw - 32px));
+  max-width: 400px;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  max-height: min(500px, calc(100dvh - 32px));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--bg-elev) 74%, transparent);
+  backdrop-filter: blur(18px) saturate(1.28);
+  -webkit-backdrop-filter: blur(18px) saturate(1.28);
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.46), 0 0 0 1px rgba(255, 255, 255, 0.025) inset;
+}
+
+#localQrOverlay .modal-head {
+  padding: 17px 20px 14px;
+}
+
+#localQrOverlay .modal-head h2 {
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+#localQrOverlay .modal-body {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 24px 24px;
+  overflow-x: hidden;
+}
+
+#localQrOverlay .local-qr-lead {
+  width: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+#localQrOverlay .local-qr-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  color: color-mix(in srgb, var(--text) 74%, var(--muted));
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#localQrOverlay .local-qr-steps i {
+  width: 18px;
+  height: 1px;
+  background: var(--line);
+}
+
+#localQrOverlay .local-qr-host {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  /* 2026-11-19 20:20 用户："加载动效没有居中" —— 给容器定高并垂直居中，
+     原来靠 ::before 的 margin:56px 0 顶位置，视觉上偏上。 */
+  flex: 1 1 auto;
+  min-height: 180px;
+}
+
+#localQrOverlay[data-qr-state="loading"] .local-qr-host:has(#localLoginQr[hidden])::before {
+  content: '';
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: local-qr-spin 0.8s linear infinite;
+}
+
+@keyframes local-qr-spin { to { transform: rotate(360deg); } }
+
+#localQrOverlay #localLoginQr.qr-code-box {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: safe center;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+  border-radius: 0;
+  overflow: auto;
+}
+
+#localQrOverlay #localLoginQr[hidden] { display: none; }
+
+#localQrOverlay #localLoginQrTip {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 38em;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.65;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+#localQrOverlay .local-qr-status {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 11px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: color-mix(in srgb, var(--bg) 76%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+#localQrOverlay #localLoginQrCountdown { font-variant-numeric: tabular-nums; }
+
+#localQrOverlay[data-qr-state="qr"] .local-qr-status,
+#localQrOverlay[data-qr-state="confirmed"] .local-qr-status,
+#localQrOverlay[data-qr-state="saved"] .local-qr-status,
+#localQrOverlay[data-qr-state="ready"] .local-qr-status,
+#localQrOverlay[data-qr-state="scanned"] .local-qr-status,
+#localQrOverlay[data-qr-state="verifying"] .local-qr-status {
+  color: color-mix(in srgb, #67e8a8 84%, var(--text));
+  border-color: color-mix(in srgb, #20c779 44%, var(--line));
+  background: color-mix(in srgb, #0f3d2d 58%, var(--bg));
+}
+
+#localQrOverlay[data-qr-state="error"] .local-qr-status {
+  color: color-mix(in srgb, #ff9e9e 86%, var(--text));
+  border-color: color-mix(in srgb, #e45b5b 46%, var(--line));
+  background: color-mix(in srgb, #4a1d24 56%, var(--bg));
+}
+
+@media (max-width: 520px), (max-height: 720px) {
+  #localQrOverlay { padding: 12px; }
+  #localQrOverlay .local-qr-card { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border-radius: 20px; }
+  #localQrOverlay .modal-body { gap: 11px; padding: 14px 18px 18px; }
+  #localQrOverlay .local-qr-steps { gap: 6px; font-size: 11px; }
+  #localQrOverlay .local-qr-steps i { width: 12px; }
+}
+
+/* Same product shell for the relay and native-workstation login paths. */
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"] {
+  align-items:center;
+  justify-content:center;
+  padding:clamp(8px, 2.5vw, 16px);
+}
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"] .modal-card {
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  width:min(400px, 100%, calc((100dvh - 32px) * .8));
+  max-width:100%;
+  min-width:0;
+  aspect-ratio:4 / 5;
+  height:auto;
+  max-height:100%;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border:1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
+  border-radius:20px;
+  /* 2026-11-19 17:55 用户令：弹窗不要死板一块，让底层 ambient 光斑透上来 */
+  background:color-mix(in srgb, var(--bg-elev) 74%, transparent);
+  backdrop-filter:blur(18px) saturate(1.28);
+  -webkit-backdrop-filter:blur(18px) saturate(1.28);
+  box-shadow:0 24px 72px rgba(0,0,0,.38);
+  animation:none;
+}
+#qrModal[data-login-dialog="v2"].official-verification-active .modal-card {
+  width:min(1050px,100%);
+  height:calc(var(--verification-height,100dvh) - 32px);
+}
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"] .modal-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 16px 12px 20px;
+}
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"] .modal-head h2 {
+  margin:0;
+  font-size:18px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"] button[aria-label="关闭登录窗口"] {
+  flex:none;
+  width:36px;
+  height:36px;
+  font-size:24px;
+  line-height:1;
+  color:var(--text);
+}
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"] .modal-body {
+  box-sizing:border-box;
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:center;
+  min-height:0;
+  width:100%;
+  gap:12px;
+  overflow:auto;
+  padding:clamp(12px, 3vw, 20px);
+  text-align:center;
+}
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"] .modal-body > p {
+  margin:0;
+}
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"] .modal-foot {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  padding:12px 16px;
+}
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"] .modal-foot:not(:has(button:not([hidden]))) {
+  display:none;
+}
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"] :is(#qrImage,#localLoginQrImg):not([hidden]) {
+  flex:none;
+  box-sizing:content-box;
+  width:auto;
+  height:auto;
+  max-width:none;
+  max-height:none;
+  padding:0;
+  border:var(--qr-quiet-zone, 0px) solid #fff;
+  border-radius:0;
+  box-shadow:none;
+  filter:none;
+  transform:none;
+  background:#fff;
+  image-rendering:auto;
+}
+#qrModal[data-login-dialog="v2"] .qr-code-box:has(#qrImage:not([hidden])) { max-width:100%; margin:0; }
+#qrModal[data-login-dialog="v2"][data-login-mode="official"] :is(.qr-code-box,.modal-foot) { display:none; }
+#qrModal[data-login-dialog="v2"][data-login-mode="official"] .modal-body { justify-content:center; }
+
+#qrModal[data-login-dialog="v2"]:not([data-login-mode="official"]) .qr-code-box:not([hidden]):has(#qrImage:not([hidden])) { display:flex; flex:1 1 auto; align-items:safe center; justify-content:safe center; overflow:auto; min-height:0; max-height:100%; }
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"] :is(#qrImage,#localLoginQrImg):not([hidden]) { margin-inline:auto; }
+.account-authorization-dialog {
+  box-sizing:border-box;
+  width:min(480px, calc(100% - 24px));
+  max-height:calc(100dvh - 24px);
+  padding:0;
+  color:var(--text);
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:20px;
+}
+.account-authorization-dialog::backdrop { background:rgba(2,6,23,.65); }
+.account-authorization-dialog .modal-body { padding:12px 20px 20px; }
+.account-authorization-dialog [hidden] { display:none !important; }
+
+/* A large original bitmap scrolls inside its host, leaving status and actions visible. */
+#localQrOverlay[data-login-dialog="v2"] .local-qr-host:has(#localLoginQr:not([hidden])) {
+  min-height:0;
+  overflow:auto;
+  align-items:safe center;
+  justify-content:safe center;
+}
+
+/* Native-size QR content may scroll; the source image is never fitted to a card. */
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"]:not(.official-verification-active):not([data-login-mode="official"]) .modal-card[data-qr-native-layout]:has(img[data-qr-native-source]:not([hidden])) {
+  width:min(var(--qr-native-card-width, 400px), 100%);
+  max-width:100%;
+  aspect-ratio:auto;
+  height:auto;
+}
+:is(#qrModal,#localQrOverlay)[data-login-dialog="v2"] .qr-code-box.qr-native-viewport {
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  min-height:0;
+  max-height:100%;
+  padding:0;
+  overflow:auto;
+  align-items:safe center;
+  justify-content:safe center;
+  overscroll-behavior:contain;
+}
+#localQrOverlay[data-login-dialog="v2"] .qr-native-viewport {
+  flex:1 1 auto;
+}

@@ -1,0 +1,18 @@
+.official-verification{display:flex;flex-direction:column;gap:8px;min-width:0;margin:8px 0;padding:0;border:0;background:transparent;box-shadow:none}
+.official-verification[hidden]{display:none}
+.official-verification-stage{border:1px solid var(--line,#40516a)}
+.official-verification-stage.keyboard-active{outline:2px solid var(--accent,#8ab8ff);outline-offset:2px}
+.official-verification-toolbar{display:flex;gap:8px;align-items:center;flex:none;flex-wrap:wrap}
+.official-verification-toolbar button{flex:none}
+.official-zoom-label{min-width:3em;text-align:center;font-variant-numeric:tabular-nums}
+.official-verification-toolbar .hint{flex:1;min-width:160px;margin:0;font-size:12px;line-height:1.6}
+#qrModal.official-verification-active .modal-card{width:min(1280px,calc(100vw - 32px));max-width:min(1280px,calc(100vw - 32px));height:calc(var(--verification-height,100dvh) - 32px);max-height:calc(var(--verification-height,100dvh) - 32px)}
+#qrModal.official-verification-active .modal-body{display:flex;flex-direction:column;flex:1;min-height:0;gap:6px;overflow:auto}
+#qrModal.official-verification-active .official-verification{flex:1;min-height:190px}
+#qrModal.official-verification-active .official-verification-stage{flex:1;height:auto!important}
+#qrModal.official-verification-active :is(#qrLoginLifecycle,#qrRefreshStatus){display:none}
+#qrModal.official-verification-active .modal-body>p{margin:4px 0}
+#qrModal.official-verification-active .verification-code-form{flex:none;margin:4px auto;gap:6px}
+#login.official-verification-active{width:min(1100px,calc(100vw - 20px));max-height:calc(var(--verification-height,100dvh) - 20px)}
+#login.official-verification-active #refreshStatus{display:none}
+@media(max-height:520px){.official-verification-toolbar .hint{font-size:11px}.official-verification-toolbar button{min-height:30px;padding:4px 8px}}

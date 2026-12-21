@@ -1,0 +1,24 @@
+body{isolation:isolate;min-height:100dvh}
+body .ambient-background{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#020305;contain:strict}
+.ambient-bloom{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:blur(3px);opacity:.95}
+.ambient-glass{position:absolute;inset:0;pointer-events:none;backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);background:linear-gradient(125deg,#dce9ff07,#04070c10 45%,#bcd5ff05);}
+.ambient-glass::after{content:'';position:absolute;inset:0;opacity:.14;background:repeating-linear-gradient(113deg,#ffffff0a 0 1px,transparent 1px 4px),repeating-linear-gradient(23deg,#00000018 0 1px,transparent 1px 3px)}
+/* Frost only the background: titles, data and controls remain sharp. */
+body .topbar{background:#020305;border-bottom-color:#ffffff18;color:#edf2fa}
+body .topbar .subtitle{color:#c4cedd}
+body .stat,body .card,body .ip-card,body .overview-pulse{background:color-mix(in srgb,var(--card,#141f32) 82%,transparent)}
+/* Fixed navigation must cover scrolled text, while content keeps the ambient theme. */
+body .tabbar{background:var(--card,#141f32)}
+body .topbar h1,body .brand-copy h1{color:#edf2fa;text-shadow:0 1px 6px #000}
+@media(max-width:600px){.ambient-glass{backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25)}}
+
+/* Daylight uses the same moving blooms with a light surface, never a black layer. */
+[data-theme=light] body .ambient-background{background:#e7ecf4}
+[data-theme=light] .ambient-bloom{opacity:.64;filter:blur(3px) saturate(.55) brightness(1.6)}
+[data-theme=light] .ambient-glass{background:linear-gradient(125deg,#fbfcfe18,#e7ecf410)}
+[data-theme=light] body .topbar{background:#f5f8fc;border-bottom-color:#bdcce5;color:var(--text)}
+[data-theme=light] body .topbar h1,[data-theme=light] body .brand-copy h1{color:var(--text);text-shadow:none}
+[data-theme=light] body .topbar .subtitle{color:var(--text-dim)}
+
+/* Keep an existing canvas frame for reduced motion; the renderer also stops its RAF. */
+@media(prefers-reduced-motion:reduce){.ambient-background,.ambient-background *{animation:none!important;transition:none!important}}
