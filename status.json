@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-24T05:06:26.218591+00:00",
+  "updated": "2026-12-24T05:11:26.728538+00:00",
   "overall": "down",
   "checks": [
     {
       "id": "operations-local",
       "name": "运营站服务（本机）",
       "status": "down",
-      "ms": 2037,
-      "detail": "URLError",
+      "ms": 2148,
+      "detail": "ConnectionResetError",
       "costly": false
     },
     {
       "id": "update-channel",
       "name": "更新通道（本机）",
       "status": "down",
-      "ms": 2055,
+      "ms": 2049,
       "detail": "URLError",
       "costly": false
     },
@@ -22,7 +22,7 @@
       "id": "directory-json",
       "name": "目录文件（入口发现）",
       "status": "ok",
-      "ms": 557,
+      "ms": 749,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -30,7 +30,7 @@
       "id": "site-public",
       "name": "官方站点",
       "status": "ok",
-      "ms": 504,
+      "ms": 718,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -38,7 +38,7 @@
       "id": "stable-entry",
       "name": "稳定入口（Funnel）",
       "status": "degraded",
-      "ms": 41,
+      "ms": 32,
       "detail": "HTTP 502",
       "costly": true
     }
