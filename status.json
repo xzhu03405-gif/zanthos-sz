@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T02:26:23.342277+00:00",
+  "updated": "2026-12-26T02:31:22.307712+00:00",
   "overall": "ok",
   "checks": [
     {
@@ -22,7 +22,7 @@
       "id": "directory-json",
       "name": "目录文件（入口发现）",
       "status": "ok",
-      "ms": 1696,
+      "ms": 1022,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -30,16 +30,16 @@
       "id": "site-public",
       "name": "官方站点",
       "status": "ok",
-      "ms": 1091,
+      "ms": 685,
       "detail": "HTTP 200",
       "costly": false
     },
     {
       "id": "stable-entry",
       "name": "稳定入口（Funnel）",
-      "status": "skipped",
-      "ms": 0,
-      "detail": "降频：约 0 分钟后再探测（地址变更会立刻探测）",
+      "status": "ok",
+      "ms": 35,
+      "detail": "HTTP 200",
       "costly": true
     }
   ],
