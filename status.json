@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T05:16:22.318852+00:00",
+  "updated": "2026-12-26T05:21:22.340457+00:00",
   "overall": "ok",
   "checks": [
     {
@@ -14,7 +14,7 @@
       "id": "update-channel",
       "name": "更新通道（本机）",
       "status": "ok",
-      "ms": 1,
+      "ms": 23,
       "detail": "HTTP 204",
       "costly": false
     },
@@ -22,7 +22,7 @@
       "id": "directory-json",
       "name": "目录文件（入口发现）",
       "status": "ok",
-      "ms": 789,
+      "ms": 746,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -37,9 +37,9 @@
     {
       "id": "stable-entry",
       "name": "稳定入口（Funnel）",
-      "status": "skipped",
-      "ms": 0,
-      "detail": "降频：约 0 分钟后再探测（地址变更会立刻探测）",
+      "status": "ok",
+      "ms": 26,
+      "detail": "HTTP 200",
       "costly": true
     }
   ],
