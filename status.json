@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-26T17:26:22.645607+00:00",
-  "overall": "ok",
+  "updated": "2026-12-26T17:37:04.411825+00:00",
+  "overall": "degraded",
   "checks": [
     {
       "id": "operations-local",
       "name": "运营站服务（本机）",
       "status": "ok",
-      "ms": 6,
+      "ms": 633,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -22,7 +22,7 @@
       "id": "directory-json",
       "name": "目录文件（入口发现）",
       "status": "ok",
-      "ms": 886,
+      "ms": 2673,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -30,16 +30,16 @@
       "id": "site-public",
       "name": "官方站点",
       "status": "ok",
-      "ms": 775,
+      "ms": 525,
       "detail": "HTTP 200",
       "costly": false
     },
     {
       "id": "stable-entry",
       "name": "稳定入口（Funnel）",
-      "status": "ok",
-      "ms": 19,
-      "detail": "HTTP 200",
+      "status": "degraded",
+      "ms": 12876,
+      "detail": "TimeoutError",
       "costly": true
     }
   ],
