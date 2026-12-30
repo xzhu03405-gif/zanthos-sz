@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T09:01:21.422678+00:00",
+  "updated": "2026-12-30T09:06:21.549770+00:00",
   "overall": "ok",
   "checks": [
     {
@@ -14,7 +14,7 @@
       "id": "update-channel",
       "name": "更新通道（本机）",
       "status": "ok",
-      "ms": 1,
+      "ms": 12,
       "detail": "HTTP 204",
       "costly": false
     },
@@ -22,7 +22,7 @@
       "id": "directory-json",
       "name": "目录文件（入口发现）",
       "status": "ok",
-      "ms": 520,
+      "ms": 791,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -30,7 +30,7 @@
       "id": "site-public",
       "name": "官方站点",
       "status": "ok",
-      "ms": 743,
+      "ms": 584,
       "detail": "HTTP 200",
       "costly": false
     },
@@ -38,7 +38,7 @@
       "id": "stable-entry",
       "name": "稳定入口（Funnel）",
       "status": "ok",
-      "ms": 17,
+      "ms": 26,
       "detail": "HTTP 200",
       "costly": true
     }
